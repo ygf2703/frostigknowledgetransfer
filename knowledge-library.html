@@ -1,6 +1,7 @@
 <!DOCTYPE html><html lang="he" dir="rtl"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link rel="canonical" href="https://frostig.co.il/knowledge-library"/>
 <title>ספריית הידע | FROSTIG</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -454,6 +455,7 @@ renderLib(new URLSearchParams(location.search).get('type')||'');
 
 </script><script src="data/article-reader-content.js"></script><script>
 const articleId=new URLSearchParams(location.search).get('article');
+if(articleId){const c=document.querySelector('link[rel=canonical]');if(c)c.href='https://frostig.co.il/knowledge-library?article='+encodeURIComponent(articleId);}
 async function showArticle(){
  if(!articleId)return;
  const item=window.FROSTIG_ARTICLES[articleId];if(!item)return;
