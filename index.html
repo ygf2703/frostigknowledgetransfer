@@ -251,8 +251,8 @@ a.lib-card:hover{border-color:rgba(80,190,250,.6);transform:translateY(-2px)}
   .hero{grid-template-columns:1fr;padding:130px 24px 60px}
   .hero-visual{margin-top:60px}
   .photo-frame{width:min(380px,86vw)}
-  nav{display:none}
-  .topbar{padding:16px 24px}
+  nav{gap:16px;flex-wrap:wrap}
+  .topbar{padding:16px 24px;gap:16px;flex-wrap:wrap}
   .method,.apps{padding:80px 24px}
   .method-grid{grid-template-columns:1fr;gap:44px}
   .apps-grid{grid-template-columns:1fr 1fr}
@@ -337,6 +337,8 @@ a.lib-card:hover{border-color:rgba(80,190,250,.6);transform:translateY(-2px)}
 .ct-card input:focus,.ct-card textarea:focus{outline:none;border-color:var(--turq)}
 .ct-card textarea{min-height:110px;resize:vertical}
 .ct-card .btn{width:100%;justify-content:center;margin-top:20px;border:0;cursor:pointer;font-family:'Heebo',sans-serif}
+.ct-card textarea[aria-invalid="true"]{border-color:var(--yellow)}
+.ct-error:not(:empty){margin-top:8px;color:var(--yellow);font-size:14px}
 .ct-note{margin-top:12px;text-align:center;font-size:12.5px;color:var(--muted)}
 @media (max-width:980px){
   .lec-head{flex-direction:column;align-items:flex-start;gap:18px}
@@ -363,7 +365,7 @@ html{scroll-padding-top:100px}
     <img src="https://github.com/user-attachments/assets/df545b51-185a-4e7b-88c3-4f95c55797aa" alt="fR">
     <span class="en">FROSTIG <b>·</b> KNOWLEDGE TRANSFER</span>
   </a>
-  <nav>
+  <nav aria-label="ניווט ראשי">
     <a href="#lectures" class="hot">הרצאות וסדנאות</a>
     <a href="#apps">מוצרים</a>
     <a href="#knowledge">ספריית ידע</a>
@@ -440,16 +442,16 @@ html{scroll-padding-top:100px}
     <div class="reveal">
       <div class="chapter"><b>02</b> ההוכחה</div>
       <h2>אתר שמדבר AI<br><span>לא רק מדבר עליו.</span></h2>
-      <p class="lead">במקום עוד פסקה על "מומחיות בבינה מלאכותית" - צ'אט חי באתר, שאומן על ספריית הידע של נעם ועונה במילים שלו. ההדגמה הכי טובה למוצר היא המוצר.</p>
+      <p class="lead">בחרו אחת מחמש השאלות בהדגמה וקראו תשובה מוכנה מראש על עבודה עם AI בארגון. זו לא שיחה חיה.</p>
     </div>
     <div class="chat reveal" id="chat">
       <div class="chat-head">
         <img src="https://github.com/user-attachments/assets/90a0c6aa-ed8a-4a64-8fa0-a1ad819feb85" alt="fR">
-        <div><div class="t">ה-AI של נעם</div><div class="s">מאומן על ספריית הידע באתר · דמו</div></div>
-        <div class="live">LIVE DEMO</div>
+        <div><div class="t">הדגמת צ׳אט</div><div class="s">שאלות לדוגמה · תשובות מוכנות מראש</div></div>
+        <div class="live">דמו</div>
       </div>
       <div class="chat-body" id="chatBody">
-        <div class="msg bot">היי, אני ה-AI של נעם. שאלו אותי על עבודה עם AI בארגון - ואענה מתוך ספריית הידע שלו.</div>
+        <div class="msg bot">בחרו שאלה כדי לראות תשובה לדוגמה.</div>
       </div>
       <div class="chips" id="chips">
         <button class="chipq" data-a="מתחילים מתהליך אחד קטן שכואב — לא מהכלי הכי נוצץ. ממפים את העבודה היומיומית, בונים פרוטוטייפ מהיר ובודקים מול אנשים אמיתיים... ורק אחרי שזה עובד, מרחיבים.">איך מתחילים עם AI בארגון?</button>
@@ -618,15 +620,16 @@ html{scroll-padding-top:100px}
         <a class="ct-yt" href="https://youtube.com/@fRostigknowledgetransfer" target="_blank" rel="noopener"><b>▶</b> לערוץ היוטיוב</a>
       </div>
     </div>
-    <div class="ct-card reveal">
-      <h3>מה האתגר שלכם?</h3>
-      <label for="ctName">שם</label>
-      <input id="ctName" type="text" placeholder="איך קוראים לכם?">
-      <label for="ctMsg">האתגר</label>
-      <textarea id="ctMsg" placeholder="מה האתגר, מי הקהל, ומה צריך לקרות בסוף..."></textarea>
-      <button class="btn btn-turq" id="ctSend">שליחה בוואטסאפ ←</button>
-      <div class="ct-note">נפתח וואטסאפ עם ההודעה מוכנה. בלי טפסים, בלי תשובות אוטומטיות.</div>
-    </div>
+    <form class="ct-card reveal" id="ctForm" aria-labelledby="ctHeading" novalidate>
+      <h3 id="ctHeading">מה האתגר שלכם?</h3>
+      <label for="ctName">שם (לא חובה)</label>
+      <input id="ctName" type="text" autocomplete="name" placeholder="איך קוראים לכם?">
+      <label for="ctMsg">האתגר (חובה)</label>
+      <textarea id="ctMsg" required aria-describedby="ctError" placeholder="מה האתגר, מי הקהל, ומה צריך לקרות בסוף..."></textarea>
+      <div id="ctError" class="ct-error" aria-live="polite"></div>
+      <button class="btn btn-turq" id="ctSend" type="submit">פתיחת טיוטה בוואטסאפ ←</button>
+      <div class="ct-note">וואטסאפ ייפתח עם טיוטה. ההודעה תישלח רק כשתלחצו על שליחה בוואטסאפ.</div>
+    </form>
   </div>
 
 
@@ -759,7 +762,7 @@ const LIB=[
 {t:'guide',title:'לדבר עם ג׳מיני',d:'שיחה טבעית עם המודל, צעד אחר צעד.',link:"https://drive.google.com/file/d/1IkT0ezVIAIRweRqI0zTuFB8saf-Q_DR0/view?usp=drive_link"},
 {t:'guide',title:'חמשת מודולי הבינה הגדולים',d:'השוואה פרקטית: ובמה טוב כל אחד מהם.',link:"https://drive.google.com/file/d/1JU9Q__rm7dW2nfsx1R5SXyFqxPrGgYwn/view?usp=drive_link"},
 {t:'guide',title:'מטקסט לוידאו - מדריך ליצירת סרטונים מטקסט',d:'מהקלדה של משפט לסרטון מוכן.',link:"https://drive.google.com/file/d/1SlUoZH6VgqdR-JGXJAIZ7uORHGAeNYXK/view?usp=drive_link"},
-{t:'guide',title:'המדריך לכתיבת תוכן עם ChatGPT',d:'מבנה, סגנון, ועריכה נכונה של תוצרים.',link:"https://drive.google.com/file/d/1YwrA_eR-BE2sk1wX1gG3IXB_6UpVgXJ1/view?usp=drivesdk&authuser=noamfrostig%40gmail.com"},
+{t:'guide',title:'המדריך לכתיבת תוכן עם ChatGPT',d:'מבנה, סגנון, ועריכה נכונה של תוצרים.',link:"https://drive.google.com/file/d/1YwrA_eR-BE2sk1wX1gG3IXB_6UpVgXJ1/view?usp=drivesdk"},
 {t:'guide',title:'עיצוב וריאליזם בעולם הבינה המלאכותית',d:'על יצירה של תמונות ריאליסטיות מטקסט.',link:"https://drive.google.com/file/d/1H64q2fry_CHsCdx3N25vNFSvIcm4hrbe/view?usp=drive_link"},
 {t:'guide',title:'ג׳מיני קאנבס - לעבוד בסביבה סגורה',d:'סביבת עבודה ממוקדת, בלי הסחות.',link:"https://drive.google.com/file/d/1qDbkBMiTgF7-Z_9zcM7N8Yp5neolKUGx/view?usp=drive_link"},
 {t:'guide',title:'מדריך עבודה עם GPT-6 ASTRA',d:'היכולות החדשות, בשפה פשוטה.',link:"downloads/gpt-6-astra-work-guide-he.pdf"},
@@ -797,13 +800,30 @@ document.querySelectorAll('.facade').forEach(f=>f.addEventListener('click',()=>{
   f.replaceWith(ifr);
 }));
 
-const ctSend=document.getElementById('ctSend');
-if(ctSend)ctSend.addEventListener('click',()=>{
-  const n=document.getElementById('ctName').value.trim();
-  const m=document.getElementById('ctMsg').value.trim();
-  const text=(n?`היי נעם, כאן ${n}. `:'היי נעם, ')+(m||'אשמח לשמוע פרטים.');
-  window.open('https://wa.me/972526806838?text='+encodeURIComponent(text),'_blank');
-});
+const ctForm=document.getElementById('ctForm');
+if(ctForm){
+  const ctMsg=document.getElementById('ctMsg');
+  const ctError=document.getElementById('ctError');
+  function clearContactError(){
+    ctMsg.removeAttribute('aria-invalid');
+    ctError.textContent='';
+  }
+  ctMsg.addEventListener('input',()=>{if(ctMsg.value.trim())clearContactError();});
+  ctForm.addEventListener('submit',event=>{
+    event.preventDefault();
+    const message=ctMsg.value.trim();
+    if(!message){
+      ctMsg.setAttribute('aria-invalid','true');
+      ctError.textContent='כתבו מה האתגר לפני פתיחת טיוטה בוואטסאפ.';
+      ctMsg.focus();
+      return;
+    }
+    clearContactError();
+    const name=document.getElementById('ctName').value.trim();
+    const text=(name?`היי נעם, כאן ${name}. `:'היי נעם, ')+message;
+    window.open('https://wa.me/972526806838?text='+encodeURIComponent(text),'_blank','noopener,noreferrer');
+  });
+}
 </script>
 
 <script src="portrait-source-a.js"></script>
